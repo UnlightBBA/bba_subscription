@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; manifest-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pretplate · Bloomberg Adria</title>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Inter";font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-display:swap;font-weight:100 900;src:url(fonts/inter-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+:root{color-scheme:light dark;
+  --bg:light-dark(#eef2f9,#121a2e);--card:light-dark(#ffffff,#19233c);--soft:light-dark(#f3f6fb,#212c48);
+  --ink:light-dark(#0b1020,#eef2fb);--mut:light-dark(#535d76,#a3adc6);--faint:light-dark(#8790a8,#717c99);
+  --line:light-dark(#e1e6f0,#2a3656);--blue:#0245fb;--blue2:light-dark(#0245fb,#7a9bff);--tint:light-dark(#e8eeff,#1d2c5c);
+  --navy:light-dark(#0f1630,#0c1224)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Inter","Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.w{max-width:1200px;margin:0 auto;padding-inline:max(3vw,16px)}
+.d{font-weight:700;letter-spacing:-.025em}
+.num{font-weight:700;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;letter-spacing:-.02em}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header (same shell as the media kit) */
+.band{position:relative;isolation:isolate;padding-bottom:26px;overflow-x:clip}
+.rib{position:absolute;right:0;top:-40px;height:460px;width:auto;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 95%);mask-image:linear-gradient(180deg,#000 55%,transparent 95%)}
+img.lg-w{display:none}:root[data-theme=dark] img.lg-w{display:block}:root[data-theme=dark] img.lg-b{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) img.lg-w{display:block}:root:not([data-theme=light]) img.lg-b{display:none}}
+.top{display:flex;align-items:center;gap:10px;height:72px}
+.brand{display:flex;align-items:center;margin-right:auto}.logo{height:20px;width:auto;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;border-radius:10px;font:600 14.5px/1 "Inter",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.btn.g{background:var(--card);color:var(--ink);border:1px solid var(--line)}.btn.g:hover{border-color:var(--faint)}
+.btn.w1{background:var(--blue);color:#fff;border:1px solid var(--blue)}.btn.w1:hover{background:#0035c9}
+.btn[hidden]{display:none}
+.tt{width:42px;padding:0}
+.tt .mo{display:none}:root[data-theme=dark] .tt .su{display:none}:root[data-theme=dark] .tt .mo{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tt .su{display:none}:root:not([data-theme=light]) .tt .mo{display:block}}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:18px 32px;flex-wrap:wrap;padding-top:34px}
+h1{margin:0;font-size:clamp(34px,4vw,48px);line-height:1}
+.hd p{margin:10px 0 0;max-width:54ch;color:var(--mut);font-size:15px}
+.cities{display:flex;flex-wrap:wrap;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.city{border:0;background:none;color:var(--mut);font:600 12.5px/1 "Inter",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:10px 11px;border-radius:9px;cursor:pointer;min-height:38px}
+.city:hover{color:var(--ink)}
+.city[aria-pressed=true]{color:#fff;background:var(--blue)}
+@media (max-width:640px){.btn .lb{display:none}.btn.w1{padding:0 14px}.hd{padding-top:18px}.band{padding-bottom:18px}.rib{height:230px;top:-10px;right:-90px;opacity:.5}.cities{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.cities::-webkit-scrollbar{display:none}.city{flex:none;padding:9px 8px;font-size:12px;letter-spacing:.04em}}
+
+/* audience switch */
+.sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;max-width:620px}
+.tab{position:relative;border:0;border-radius:11px;background:none;color:var(--ink);text-align:left;cursor:pointer;padding:12px 16px 12px 20px;font:600 15px/1.25 "Inter",sans-serif;transition:background .15s,color .15s}
+.tab small{display:block;font-weight:400;font-size:12.5px;color:var(--mut);margin-top:3px}
+.tab::before{content:"";position:absolute;left:8px;top:13px;bottom:13px;width:3px;border-radius:3px;background:transparent}
+.tab:hover{background:var(--soft)}
+.tab[aria-selected=true]{background:var(--tint);color:var(--blue2)}.tab[aria-selected=true]::before{background:var(--blue2)}
+main{position:relative}
+.pane{margin-top:16px}.pane[hidden]{display:none}
+
+/* individual plans */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.plan{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,2.2vw,28px)}
+.plan.hi{border-color:var(--blue2);box-shadow:0 0 0 1px var(--blue2) inset}
+.plan .tg{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.plan h2{margin:8px 0 0;font-size:19px;line-height:1.3;font-weight:700;letter-spacing:-.015em;min-height:2.6em}
+.plan h2 em{font-style:normal;color:var(--blue2)}
+.pr{display:flex;align-items:baseline;gap:8px;margin:18px 0 20px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.pr .num{font-size:34px;line-height:1}
+.pr span:last-child{color:var(--mut);font-size:14px}
+.plan.hi .pr .num{color:var(--blue2)}
+ul.ck{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px;color:var(--ink)}
+ul.ck li{position:relative;padding-left:26px;line-height:1.45}
+ul.ck li::before{content:"";position:absolute;left:0;top:2px;width:17px;height:17px;border-radius:50%;background:var(--tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230245fb' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat}
+ul.ck li.all{color:var(--mut)}
+.code{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 28px;align-items:center;margin-top:14px;background:var(--navy);color:#eef2fb;border-radius:16px;padding:20px 24px;position:relative;overflow:hidden}
+.code::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#5b7bff}
+.code b{font-size:16px}
+.code p{margin:4px 0 0;color:#a9b3cc;font-size:13.5px;max-width:78ch}
+.code .num{font-size:22px}.code .num small{font-size:13.5px;font-weight:500;color:#a9b3cc;margin-left:6px;letter-spacing:0}
+@media (max-width:980px){.plans{grid-template-columns:minmax(0,1fr)}.plan h2{min-height:0}}
+@media (max-width:640px){.code{grid-template-columns:minmax(0,1fr)}}
+
+/* company package */
+.co{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:14px;align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,2.4vw,30px)}
+.box h2{margin:0;font-size:22px;line-height:1.2}
+.box .sub{margin:5px 0 0;color:var(--mut);font-size:14px}
+.lbl{margin:24px 0 12px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.inc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.it{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--soft)}
+.it b{display:block;font-weight:600;font-size:14.5px;line-height:1.3}
+.it p{margin:6px 0 0;color:var(--mut);font-size:13.5px}
+.eeb{margin-top:14px;background:var(--navy);color:#eef2fb;border-radius:14px;padding:22px 24px;position:relative;overflow:hidden}
+.eeb::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#5b7bff}
+.eeb .x{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9fb2ff}
+.eeb h3{margin:8px 0 0;font-size:21px;letter-spacing:-.015em}
+.eeb p{margin:8px 0 0;color:#c3cbe0;font-size:14px;max-width:70ch}
+.eeb .qa{display:flex;gap:14px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);font-size:14px;color:#c3cbe0}
+.eeb .qa b{color:#9fb2ff;white-space:nowrap}
+.price{position:sticky;top:16px;background:var(--tint);border-radius:16px;padding:clamp(22px,2.4vw,30px)}
+.price .t{font-weight:600;font-size:15px}
+.price .num{display:block;font-size:46px;line-height:1;margin:16px 0 8px;color:var(--blue2)}
+.price .u{font-weight:600}
+.price .pu{margin-top:14px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--blue2) 22%,transparent);color:var(--mut);font-size:14px}
+.price .btn{width:100%;margin-top:20px}
+@media (max-width:980px){.co{grid-template-columns:minmax(0,1fr)}.price{position:static}}
+@media (max-width:720px){.inc{grid-template-columns:minmax(0,1fr)}.eeb .qa{flex-direction:column;gap:4px}}
+
+.foot .w{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding-block:22px 30px;font-size:13.5px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header class="band">
+  <img class="rib" src="ribbon.webp" alt="" aria-hidden="true">
+  <div class="w">
+    <div class="top">
+      <a class="brand" id="brand" href="https://ba.bloombergadria.com" rel="noopener noreferrer" aria-label="Bloomberg Adria"><img class="logo lg-b" src="LOGO_B.png" alt="Bloomberg Adria"><img class="logo lg-w" src="LOGO_W.png" alt="Bloomberg Adria"></a>
+      <a class="btn w1" id="pdf" href="#" target="_blank" rel="noopener noreferrer" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span class="lb">PDF</span></a>
+      <button class="btn g tt" id="tt" type="button" aria-label="Light / dark"><svg class="su" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="mo" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg></button>
+    </div>
+    <div class="hd">
+      <div><h1 class="d" data-t="title"></h1><p data-t="lead"></p></div>
+      <div class="cities" id="cities" role="group" aria-label="Tržište"></div>
+    </div>
+  </div>
+</header>
+
+<main class="w">
+  <div class="sw" role="tablist" id="sw"></div>
+
+  <section class="pane" id="p-individual" role="tabpanel">
+    <div class="plans" id="plans"></div>
+    <div class="code"><div><b data-t="codeN"></b><p data-t="codeP"></p></div><span class="num" id="codeV"></span></div>
+  </section>
+
+  <section class="pane" id="p-company" role="tabpanel" hidden>
+    <div class="co">
+      <div class="box">
+        <h2 class="d" data-t="coN"></h2><p class="sub" data-t="coS"></p>
+        <div class="lbl" data-t="incl"></div>
+        <div class="inc" id="inc"></div>
+        <div class="eeb"><div class="x" data-t="excl"></div><h3>Executive Economic Briefings</h3><p data-t="eebP"></p>
+          <div class="qa"><b data-t="qa"></b><span data-t="qaP"></span></div></div>
+      </div>
+      <aside class="price"><div class="t" data-t="priceL"></div><span class="num">2.400 €</span><div class="u" data-t="users"></div><div class="pu" id="pu"></div>
+        <a class="btn w1" id="pdf2" href="#" target="_blank" rel="noopener noreferrer" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>PDF</a></aside>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="w"><span>© 2027 Bloomberg Adria</span><span data-t="tax"></span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement;
+try{const t=localStorage.getItem('bba-sub-theme');if(t)root.dataset.theme=t}catch(e){}
+$('#tt').addEventListener('click',()=>{const d=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=d?'light':'dark';try{localStorage.setItem('bba-sub-theme',root.dataset.theme)}catch(e){}});
+
+const MK=[['ba','Sarajevo','bs','https://ba.bloombergadria.com'],['hr','Zagreb','hr','https://hr.bloombergadria.com'],['rs','Beograd','sr','https://rs.bloombergadria.com'],['si','Ljubljana','sl','https://si.bloombergadria.com'],['mk','Skopje','mk','https://mk.bloombergadria.com']];
+const PDF={ba:['Bloomberg_Adria_Pretplate_BA.pdf','Bloomberg_Adria_Kompanijski_Premium_BA.pdf'],hr:['Bloomberg_Adria_Pretplate_HR.pdf','Bloomberg_Adria_Premium_paket_za_tvrtke_HR.pdf'],rs:['Bloomberg_Adria_Pretplate_RS.pdf','Bloomberg_Adria_Kompanijski_Premium_RS.pdf']};
+const BA='Bloomberg Adria',COM='Bloomberg.com',BW='Bloomberg Businessweek Adria';
+const L={
+ba:{title:'Pretplate',lead:'Godišnje pretplate za pojedince i Kompanijski Premium paket za timove.',
+ tabI:'Pojedinačne pretplate',tabIs:'od 54,99 € godišnje',tabC:'Za kompanije',tabCs:'2.400 € za 10 korisnika',
+ yr:'godišnje',once:'jednokratno',sub:'Godišnja pretplata',
+ f:[['Premium sadržaji i multimedija Bloomberg Adrije na svih pet regionalnih portala','5 poklon članaka mjesečno','Makroekonomske i sektorske analize','Dnevni i sedmični newsletteri','Edukacije i webinari na platformi Bloomberg Adria Expert'],
+    ['Sve pogodnosti godišnje Bloomberg Adria pretplate','Puni pristup portalu i aplikaciji Bloomberg.com','Bloomberg TV i radio uživo','Ekskluzivni videosadržaji, podkasti i zvučne verzije članaka','Sadržaji i newsletteri za pretplatnike','Pozivi na ekskluzivne događaje za pretplatnike','5 poklon članaka mjesečno na Bloomberg.com'],
+    ['Sve pogodnosti paketa Bloomberg Adria + Bloomberg.com','Četiri štampana izdanja magazina godišnje','Priče o regionalnim kompanijama, poslovnim prilikama i trendovima te izbor iz globalnog Businessweeka','Ekonomija, finansije, tehnologija i poslovanje, uz komentare domaćih i svjetskih stručnjaka']],
+ codeN:'Bloomberg.com kod',codeP:'Kupovina koda za pristup portalu Bloomberg.com omogućena je isključivo pretplatnicima na sadržaj Bloomberg Adrije. Pristup traje 12 mjeseci od dana aktivacije i ne obnavlja se automatski.',
+ coN:'Kompanijski Premium paket',coS:'Godišnja pretplata za 10 korisnika',incl:'Paket uključuje',
+ inc:['Premium sadržaj na pet regionalnih portala, makroekonomske i sektorske analize.','Digitalni pristup globalnom portalu i aplikaciji Bloomberg za praćenje svjetskih tržišta.','Četiri štampana izdanja magazina godišnje, s regionalnim poslovnim pričama i izborom iz globalnog izdanja.'],
+ excl:'Isključivo u Kompanijskom Premium paketu',eebP:'Četiri puta godišnje analitičari Bloomberg Adrije uživo predstavljaju kvartalni makroekonomski izvještaj. Tumače pokazatelje na kojima temelje prognoze i objašnjavaju šta regiju očekuje u narednom kvartalu.',
+ qa:'Q&A uživo',qaP:'Na kraju svakog online susreta vaš tim može postaviti pitanja direktno analitičarima.',
+ priceL:'Godišnja cijena za cijeli tim',users:'10 kompanijskih korisnika',pu:'240 € po korisniku godišnje',tax:'Porez se obračunava na navedenu cijenu.'},
+hr:{title:'Pretplate',lead:'Godišnje pretplate za pojedince i Premium paket za tvrtke.',
+ tabI:'Pojedinačne pretplate',tabIs:'od 54,99 € godišnje',tabC:'Za tvrtke',tabCs:'2.400 € za 10 korisnika',
+ yr:'godišnje',once:'jednokratno',sub:'Godišnja pretplata',
+ f:[['Premium sadržaj i multimedija Bloomberg Adrije na svih pet regionalnih portala','5 poklon članaka mjesečno','Makroekonomske i sektorske analize','Dnevni i tjedni bilteni','Edukacije i webinari na platformi Bloomberg Adria Expert'],
+    ['Sve pogodnosti godišnje pretplate na Bloomberg Adriju','Neograničen pristup portalu Bloomberg.com i aplikaciji Bloomberg','Bloomberg TV i radio uživo','Ekskluzivni videosadržaji, podcasti i zvučne verzije članaka','Sadržaji i bilteni za pretplatnike','Pozivi na ekskluzivne događaje za pretplatnike','5 poklon članaka mjesečno na Bloomberg.com'],
+    ['Sve pogodnosti paketa Bloomberg Adria + Bloomberg.com','Četiri tiskana izdanja časopisa godišnje','Priče o regionalnim tvrtkama, poslovnim prilikama i trendovima te izbor tekstova iz globalnog izdanja','Gospodarstvo, financije, tehnologija i poslovanje, uz komentare domaćih i svjetskih stručnjaka']],
+ codeN:'Kod za Bloomberg.com',codeP:'Kod za pristup portalu Bloomberg.com mogu kupiti isključivo pretplatnici na sadržaj Bloomberg Adrije. Pristup traje 12 mjeseci od dana aktivacije i ne obnavlja se automatski.',
+ coN:'Premium paket za tvrtke',coS:'Godišnja pretplata za 10 korisnika',incl:'Paket uključuje',
+ inc:['Premium sadržaj na pet regionalnih portala, makroekonomske i sektorske analize.','Digitalni pristup globalnom portalu i aplikaciji Bloomberg za praćenje svjetskih tržišta.','Četiri tiskana izdanja časopisa godišnje, s regionalnim poslovnim pričama i izborom iz globalnog izdanja.'],
+ excl:'Isključivo u Premium paketu za tvrtke',eebP:'Četiri puta godišnje analitičari Bloomberg Adrije uživo predstavljaju tromjesečno makroekonomsko izvješće. Tumače pokazatelje na kojima temelje prognoze i objašnjavaju što regiju očekuje u sljedećem tromjesečju.',
+ qa:'Q&A uživo',qaP:'Na kraju svakog online susreta vaš tim može postaviti pitanja izravno analitičarima.',
+ priceL:'Godišnja cijena za cijeli tim',users:'10 korisnika',pu:'240 € po korisniku godišnje',tax:'Porez se obračunava na navedenu cijenu.'},
+rs:{title:'Pretplate',lead:'Godišnje pretplate za pojedince i Kompanijski Premium paket za timove.',
+ tabI:'Pojedinačne pretplate',tabIs:'od 54,99 € godišnje',tabC:'Za kompanije',tabCs:'2.400 € za 10 korisnika',
+ yr:'godišnje',once:'jednokratno',sub:'Godišnja pretplata',
+ f:[['Premium sadržaj i multimedija Bloomberg Adrije na svih pet regionalnih portala','5 poklon članaka mesečno','Makroekonomske i sektorske analize','Dnevni i nedeljni bilteni','Obuke i vebinari na platformi Bloomberg Adria Expert'],
+    ['Sve pogodnosti godišnje Bloomberg Adria pretplate','Neograničen pristup portalu Bloomberg.com i aplikaciji Bloomberg','Bloomberg TV i radio uživo','Ekskluzivni video-sadržaji, podkasti i audio-verzije članaka','Sadržaji i bilteni za pretplatnike','Pozivi na ekskluzivne događaje za pretplatnike','5 poklon članaka mesečno na Bloomberg.com'],
+    ['Sve pogodnosti paketa Bloomberg Adria + Bloomberg.com','Četiri štampana izdanja magazina godišnje','Priče o regionalnim kompanijama, poslovnim prilikama i trendovima, kao i izbor iz globalnog Businessweeka','Ekonomija, finansije, tehnologija i poslovanje, uz komentare domaćih i svetskih stručnjaka']],
+ codeN:'Kod za Bloomberg.com',codeP:'Kupovina koda za pristup portalu Bloomberg.com omogućena je isključivo pretplatnicima na sadržaj Bloomberg Adrije. Pristup traje 12 meseci od dana aktivacije i ne obnavlja se automatski.',
+ coN:'Kompanijski Premium paket',coS:'Godišnja pretplata za 10 korisnika',incl:'Paket uključuje',
+ inc:['Premium sadržaj na pet regionalnih portala, makroekonomske i sektorske analize.','Digitalni pristup globalnom portalu i aplikaciji Bloomberg za praćenje svetskih tržišta.','Četiri štampana izdanja magazina godišnje, sa regionalnim poslovnim pričama i izborom iz globalnog izdanja.'],
+ excl:'Isključivo u Kompanijskom Premium paketu',eebP:'Četiri puta godišnje analitičari Bloomberg Adrije uživo predstavljaju kvartalni makroekonomski izveštaj. Tumače pokazatelje na kojima zasnivaju prognoze i objašnjavaju šta region očekuje u narednom kvartalu.',
+ qa:'Q&A uživo',qaP:'Na kraju svakog onlajn susreta vaš tim može da postavi pitanja direktno analitičarima.',
+ priceL:'Godišnja cena za ceo tim',users:'10 kompanijskih korisnika',pu:'240 € po korisniku godišnje',tax:'Porez se obračunava na navedenu cenu.'},
+si:{title:'Naročnine',lead:'Letne naročnine za posameznike in Premium paket za podjetja.',
+ tabI:'Posamezne naročnine',tabIs:'od 54,99 € letno',tabC:'Za podjetja',tabCs:'2.400 € za 10 uporabnikov',
+ yr:'letno',once:'enkratno',sub:'Letna naročnina',
+ f:[['Premium vsebine in multimedija Bloomberg Adrie na vseh petih regionalnih portalih','5 darilnih člankov na mesec','Makroekonomske in sektorske analize','Dnevni in tedenski newsletterji','Izobraževanja in webinarji na platformi Bloomberg Adria Expert'],
+    ['Vse ugodnosti letne naročnine na Bloomberg Adrio','Neomejen dostop do portala Bloomberg.com in aplikacije Bloomberg','Bloomberg TV in radio v živo','Ekskluzivne video vsebine, podkasti in zvočne različice člankov','Vsebine in newsletterji za naročnike','Vabila na ekskluzivne dogodke za naročnike','5 darilnih člankov na mesec na Bloomberg.com'],
+    ['Vse ugodnosti paketa Bloomberg Adria + Bloomberg.com','Štiri tiskane izdaje revije na leto','Zgodbe o regionalnih podjetjih, poslovnih priložnostih in trendih ter izbor iz globalnega Businessweeka','Gospodarstvo, finance, tehnologija in poslovanje s komentarji domačih in tujih strokovnjakov']],
+ codeN:'Koda za Bloomberg.com',codeP:'Kodo za dostop do portala Bloomberg.com lahko kupijo samo naročniki na vsebine Bloomberg Adrie. Dostop velja 12 mesecev od dneva aktivacije in se ne podaljša samodejno.',
+ coN:'Premium paket za podjetja',coS:'Letna naročnina za 10 uporabnikov',incl:'Paket vključuje',
+ inc:['Premium vsebine na petih regionalnih portalih, makroekonomske in sektorske analize.','Digitalni dostop do globalnega portala in aplikacije Bloomberg za spremljanje svetovnih trgov.','Štiri tiskane izdaje revije na leto z regionalnimi poslovnimi zgodbami in izborom iz globalne izdaje.'],
+ excl:'Samo v Premium paketu za podjetja',eebP:'Štirikrat na leto analitiki Bloomberg Adrie v živo predstavijo četrtletno makroekonomsko poročilo. Pojasnijo kazalnike, na katerih temeljijo napovedi, in kaj regijo čaka v naslednjem četrtletju.',
+ qa:'Q&A v živo',qaP:'Ob koncu vsakega spletnega srečanja lahko vaša ekipa vprašanja zastavi neposredno analitikom.',
+ priceL:'Letna cena za celotno ekipo',users:'10 uporabnikov',pu:'240 € na uporabnika letno',tax:'Davek se obračuna na navedeno ceno.'},
+mk:{title:'Претплати',lead:'Годишни претплати за поединци и Компаниски Премиум пакет за тимови.',
+ tabI:'Индивидуални претплати',tabIs:'од 54,99 € годишно',tabC:'За компании',tabCs:'2.400 € за 10 корисници',
+ yr:'годишно',once:'еднократно',sub:'Годишна претплата',
+ f:[['Премиум содржини и мултимедија на Bloomberg Adria на сите пет регионални портали','5 подарок-статии месечно','Макроекономски и секторски анализи','Дневни и неделни newsletters','Едукации и вебинари на платформата Bloomberg Adria Expert'],
+    ['Сите погодности на годишната претплата на Bloomberg Adria','Неограничен пристап до порталот Bloomberg.com и апликацијата Bloomberg','Bloomberg TV и радио во живо','Ексклузивни видео содржини, подкасти и аудио верзии на статиите','Содржини и newsletters за претплатници','Покани за ексклузивни настани за претплатници','5 подарок-статии месечно на Bloomberg.com'],
+    ['Сите погодности на пакетот Bloomberg Adria + Bloomberg.com','Четири печатени изданија на магазинот годишно','Приказни за регионални компании, деловни можности и трендови и избор од глобалниот Businessweek','Економија, финансии, технологија и бизнис, со коментари од домашни и светски експерти']],
+ codeN:'Код за Bloomberg.com',codeP:'Кодот за пристап до порталот Bloomberg.com можат да го купат само претплатниците на содржините на Bloomberg Adria. Пристапот трае 12 месеци од денот на активирање и не се обновува автоматски.',
+ coN:'Компаниски Премиум пакет',coS:'Годишна претплата за 10 корисници',incl:'Пакетот вклучува',
+ inc:['Премиум содржини на пет регионални портали, макроекономски и секторски анализи.','Дигитален пристап до глобалниот портал и апликацијата Bloomberg за следење на светските пазари.','Четири печатени изданија на магазинот годишно, со регионални деловни приказни и избор од глобалното издание.'],
+ excl:'Само во Компанискиот Премиум пакет',eebP:'Четири пати годишно аналитичарите на Bloomberg Adria во живо го претставуваат кварталниот макроекономски извештај. Ги толкуваат показателите врз кои ги темелат прогнозите и објаснуваат што го очекува регионот во наредниот квартал.',
+ qa:'Q&A во живо',qaP:'На крајот од секоја онлајн средба вашиот тим може да им постави прашања директно на аналитичарите.',
+ priceL:'Годишна цена за целиот тим',users:'10 компаниски корисници',pu:'240 € по корисник годишно',tax:'Данокот се пресметува на наведената цена.'}};
+const PLANS=[[[BA],54.99],[[BA,COM],89.99],[[BA,COM,BW],159.99]];
+const TABS=['individual','company'];
+let M='ba',T=L.ba,cur='individual';
+const eur=n=>n.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+
+function render(){
+  const m=MK.find(x=>x[0]===M);root.lang=m[2];document.title=`${T.title} · Bloomberg Adria`;
+  $$('[data-t]').forEach(e=>{const v=T[e.dataset.t];if(typeof v==='string')e.textContent=v});
+  $('#brand').href=m[3];
+  $('#cities').innerHTML=MK.map(([id,c])=>`<button class="city" type="button" data-m="${id}" aria-pressed="${id===M}">${c}</button>`).join('');
+  $('#sw').innerHTML=[['individual',T.tabI,T.tabIs],['company',T.tabC,T.tabCs]].map(([id,a,b])=>`<button class="tab" role="tab" type="button" id="t-${id}" data-c="${id}" aria-controls="p-${id}" aria-selected="${id===cur}">${a}<small>${b}</small></button>`).join('');
+  $('#plans').innerHTML=PLANS.map(([n,p],i)=>`<article class="plan${i===1?' hi':''}"><span class="tg">${T.sub}</span><h2>${n.map((x,j)=>j?`<em>+</em> ${x}`:x).join(' ')}</h2><div class="pr"><span class="num">${eur(p)}</span><span>${T.yr}</span></div><ul class="ck">${T.f[i].map((x,j)=>`<li${i&&!j?' class="all"':''}>${x}</li>`).join('')}</ul></article>`).join('');
+  $('#codeV').innerHTML=`${eur(59.99)}<small>${T.once}</small>`;
+  $('#inc').innerHTML=[BA,COM,BW].map((n,i)=>`<div class="it"><b>${n}</b><p>${T.inc[i]}</p></div>`).join('');
+  $('#pu').textContent=T.pu;
+  show(cur)}
+function show(id,push){if(!TABS.includes(id))id='individual';cur=id;
+  $$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.c===id));
+  $$('.pane').forEach(p=>p.hidden=p.id!=='p-'+id);
+  const f=PDF[M],i=id==='company'?1:0;
+  ['#pdf','#pdf2'].forEach(s=>{const a=$(s);a.hidden=!f;if(f)a.href=f[i]});
+  if(push)setURL()}
+function setURL(){try{history.replaceState(null,'','?m='+M+'#'+cur)}catch(e){}}
+
+$('#cities').addEventListener('click',e=>{const b=e.target.closest('.city');if(!b)return;M=b.dataset.m;T=L[M];try{localStorage.setItem('bba-sub-lang',M)}catch(err){}render();setURL()});
+$('#sw').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(b.dataset.c,true)});
+$('#sw').addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();const n=TABS[(TABS.indexOf(cur)+k+2)%2];show(n,true);$('#t-'+n).focus()});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+try{const q=new URLSearchParams(location.search).get('m')||localStorage.getItem('bba-sub-lang');if(q&&L[q]){M=q;T=L[q]}}catch(e){}
+cur=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'individual';
+render();setURL();
+}
+</script>
+</body>
+</html>
