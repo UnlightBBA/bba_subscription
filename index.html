@@ -32,7 +32,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Inter","Sego
 img.lg-w{display:none}:root[data-theme=dark] img.lg-w{display:block}:root[data-theme=dark] img.lg-b{display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) img.lg-w{display:block}:root:not([data-theme=light]) img.lg-b{display:none}}
 .top{display:flex;align-items:center;gap:10px;height:72px}
-.brand{display:flex;align-items:center;margin-right:auto}.logo{height:20px;width:auto;display:block}
+.brand{display:flex;align-items:center;margin-right:auto;flex:none}.logo{height:20px;width:auto;display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;border-radius:10px;font:600 14.5px/1 "Inter",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
 .btn.g{background:var(--card);color:var(--ink);border:1px solid var(--line)}.btn.g:hover{border-color:var(--faint)}
 .btn.w1{background:var(--blue);color:#fff;border:1px solid var(--blue)}.btn.w1:hover{background:#0035c9}
@@ -43,11 +43,11 @@ img.lg-w{display:none}:root[data-theme=dark] img.lg-w{display:block}:root[data-t
 .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:18px 32px;flex-wrap:wrap;padding-top:34px}
 h1{margin:0;font-size:clamp(34px,4vw,48px);line-height:1}
 .hd p{margin:10px 0 0;max-width:54ch;color:var(--mut);font-size:15px}
-.cities{display:flex;flex-wrap:wrap;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
-.city{border:0;background:none;color:var(--mut);font:600 12.5px/1 "Inter",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:10px 11px;border-radius:9px;cursor:pointer;min-height:38px}
+.cities{display:flex;align-items:center;gap:4px 20px;flex-wrap:wrap;margin-right:14px}
+.city{border:0;background:none;color:var(--faint);font:500 12.5px/1 "Inter",sans-serif;letter-spacing:.12em;padding:8px 0 7px;cursor:pointer;transition:color .15s}
 .city:hover{color:var(--ink)}
-.city[aria-pressed=true]{color:#fff;background:var(--blue)}
-@media (max-width:640px){.btn .lb{display:none}.btn.w1{padding:0 14px}.hd{padding-top:18px}.band{padding-bottom:18px}.rib{height:230px;top:-10px;right:-90px;opacity:.5}.cities{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.cities::-webkit-scrollbar{display:none}.city{flex:none;padding:9px 8px;font-size:12px;letter-spacing:.04em}}
+.city[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--blue2)}
+@media (max-width:640px){.btn .lb{display:none}.btn.w1{padding:0 14px}.hd{padding-top:18px}.band{padding-bottom:18px}.rib{height:210px;top:96px;right:-110px;opacity:.45}.top{flex-wrap:wrap;height:auto;padding-top:16px;row-gap:12px}.cities{order:3;width:100%;margin:0;justify-content:space-between;gap:4px 10px}.city{font-size:11px;letter-spacing:.03em}}
 
 /* audience switch */
 .sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;max-width:620px}
@@ -117,12 +117,12 @@ ul.ck li.all{color:var(--mut)}
   <div class="w">
     <div class="top">
       <a class="brand" id="brand" href="https://ba.bloombergadria.com" rel="noopener noreferrer" aria-label="Bloomberg Adria"><img class="logo lg-b" src="LOGO_B.png" alt="Bloomberg Adria"><img class="logo lg-w" src="LOGO_W.png" alt="Bloomberg Adria"></a>
+      <span class="cities" id="cities" role="group" aria-label="Tržište"></span>
       <a class="btn w1" id="pdf" href="#" target="_blank" rel="noopener noreferrer" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span class="lb">PDF</span></a>
       <button class="btn g tt" id="tt" type="button" aria-label="Light / dark"><svg class="su" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="mo" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg></button>
     </div>
     <div class="hd">
       <div><h1 class="d" data-t="title"></h1><p data-t="lead"></p></div>
-      <div class="cities" id="cities" role="group" aria-label="Tržište"></div>
     </div>
   </div>
 </header>
@@ -159,6 +159,7 @@ const root=document.documentElement;
 try{const t=localStorage.getItem('bba-sub-theme');if(t)root.dataset.theme=t}catch(e){}
 $('#tt').addEventListener('click',()=>{const d=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=d?'light':'dark';try{localStorage.setItem('bba-sub-theme',root.dataset.theme)}catch(e){}});
 
+const CITY={mk:['САРАЕВО','ЗАГРЕБ','БЕОГРАД','ЉУБЉАНА','СКОПЈЕ']};
 const MK=[['ba','Sarajevo','bs','https://ba.bloombergadria.com'],['hr','Zagreb','hr','https://hr.bloombergadria.com'],['rs','Beograd','sr','https://rs.bloombergadria.com'],['si','Ljubljana','sl','https://si.bloombergadria.com'],['mk','Skopje','mk','https://mk.bloombergadria.com']];
 const PDF={ba:['Bloomberg_Adria_Pretplate_BA.pdf','Bloomberg_Adria_Kompanijski_Premium_BA.pdf'],hr:['Bloomberg_Adria_Pretplate_HR.pdf','Bloomberg_Adria_Premium_paket_za_tvrtke_HR.pdf'],rs:['Bloomberg_Adria_Pretplate_RS.pdf','Bloomberg_Adria_Kompanijski_Premium_RS.pdf']};
 const BA='Bloomberg Adria',COM='Bloomberg.com',BW='Bloomberg Businessweek Adria';
@@ -232,7 +233,8 @@ function render(){
   const m=MK.find(x=>x[0]===M);root.lang=m[2];document.title=`${T.title} · Bloomberg Adria`;
   $$('[data-t]').forEach(e=>{const v=T[e.dataset.t];if(typeof v==='string')e.textContent=v});
   $('#brand').href=m[3];
-  $('#cities').innerHTML=MK.map(([id,c])=>`<button class="city" type="button" data-m="${id}" aria-pressed="${id===M}">${c}</button>`).join('');
+  const nm=CITY[M]||MK.map(x=>x[1].toUpperCase()),ord=[MK.indexOf(m)].concat(MK.map((x,i)=>i).filter(i=>MK[i]!==m));
+  $('#cities').innerHTML=ord.map(i=>`<button class="city" type="button" data-m="${MK[i][0]}" aria-pressed="${MK[i][0]===M}">${nm[i]}</button>`).join('');
   $('#sw').innerHTML=[['individual',T.tabI,T.tabIs],['company',T.tabC,T.tabCs]].map(([id,a,b])=>`<button class="tab" role="tab" type="button" id="t-${id}" data-c="${id}" aria-controls="p-${id}" aria-selected="${id===cur}">${a}<small>${b}</small></button>`).join('');
   $('#plans').innerHTML=PLANS.map(([n,p],i)=>`<article class="plan${i===1?' hi':''}"><span class="tg">${T.sub}</span><h2>${n.map((x,j)=>j?`<em>+</em> ${x}`:x).join(' ')}</h2><div class="pr"><span class="num">${eur(p)}</span><span>${T.yr}</span></div><ul class="ck">${T.f[i].map((x,j)=>`<li${i&&!j?' class="all"':''}>${x}</li>`).join('')}</ul></article>`).join('');
   $('#codeV').innerHTML=`${eur(59.99)}<small>${T.once}</small>`;
